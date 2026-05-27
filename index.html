@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HDPE Fusion Pro — Tam Sistem</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg:      #08080f;
+  --panel:   #0f0f1a;
+  --card:    #13131f;
+  --border:  #1c1c2e;
+  --border2: #252538;
+  --orange:  #ff6200;
+  --amber:   #ffa800;
+  --yellow:  #ffe066;
+  --green:   #00e676;
+  --blue:    #00b4ff;
+  --red:     #ff3355;
+  --purple:  #9b59ff;
+  --text:    #e0e0ee;
+  --muted:   #5a5a7a;
+  --font-title: 'Orbitron', monospace;
+  --font-body:  'Rajdhani', sans-serif;
+}
+
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(8,8,15,0.95);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  padding: 0 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  height: 52px;
+}
+.nav-logo { font-family:var(--font-title); font-size:12px; color:var(--orange); letter-spacing:3px; }
+.nav-links { display:flex; gap:4px; }
+.nav-links a {
+  font-family:var(--font-title); font-size:9px; letter-spacing:2px;
+  color:var(--muted); padding:6px 12px; border-radius:2px;
+  text-decoration:none; transition:all .2s; cursor:pointer;
+  border: 1px solid transparent;
+}
+.nav-links a:hover, .nav-links a.active { color:var(--orange); border-color:var(--border2); }
+.nav-badge {
+  font-family:var(--font-title); font-size:9px; letter-spacing:1px;
+  background:var(--orange); color:#000; padding:4px 10px; border-radius:2px;
+}
+
+/* ── PAGE WRAPPER ── */
+.page { padding-top: 52px; }
+
+/* ── HERO ── */
+.hero {
+  position:relative; overflow:hidden;
+  min-height: 100vh;
+  display:grid; grid-template-columns:1fr 1fr;
+  align-items:center;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 70% 50%, rgba(255,98,0,.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0,180,255,.05) 0%, transparent 60%);
+}
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,98,0,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,98,0,.04) 1px, transparent 1px);
+  background-size:50px 50px;
+}
+.hero-left { padding: 60px 40px 60px 60px; position:relative; z-index:2; }
+.hero-eyebrow {
+  font-family:var(--font-title); font-size:10px; letter-spacing:4px;
+  color:var(--orange); margin-bottom:20px;
+  display:flex; align-items:center; gap:10px;
+}
+.hero-eyebrow::before { content:''; width:30px; height:1px; background:var(--orange); }
+.hero-h1 {
+  font-family:var(--font-title); font-size:clamp(28px,4vw,52px);
+  line-height:1.1; font-weight:900; letter-spacing:2px;
+  margin-bottom:24px;
+}
+.hero-h1 span { color:var(--orange); display:block; }
+.hero-sub { font-size:16px; color:var(--muted); line-height:1.7; max-width:420px; margin-bottom:36px; font-weight:400; }
+.hero-stats { display:flex; gap:24px; margin-bottom:40px; flex-wrap:wrap; }
+.hstat { text-align:center; }
+.hstat .n { font-family:var(--font-title); font-size:28px; color:var(--orange); }
+.hstat .l { font-size:11px; color:var(--muted); letter-spacing:1px; margin-top:2px; }
+.hero-btns { display:flex; gap:12px; flex-wrap:wrap; }
+.btn-primary {
+  font-family:var(--font-title); font-size:10px; letter-spacing:2px;
+  background:var(--orange); color:#000; border:none;
+  padding:12px 28px; border-radius:2px; cursor:pointer; transition:all .2s;
+}
+.btn-primary:hover { background:var(--amber); transform:translateY(-1px); }
+.btn-outline {
+  font-family:var(--font-title); font-size:10px; letter-spacing:2px;
+  background:transparent; color:var(--orange); border:1px solid var(--orange);
+  padding:12px 28px; border-radius:2px; cursor:pointer; transition:all .2s;
+}
+.btn-outline:hover { background:rgba(255,98,0,.1); }
+.hero-right { position:relative; z-index:2; height:100vh; }
+#hero-canvas { width:100%; height:100%; display:block; }
+
+/* ── SECTIONS ── */
+.section {
+  padding: 80px 60px;
+  border-top: 1px solid var(--border);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.section-header { margin-bottom:50px; }
+.section-num {
+  font-family:var(--font-title); font-size:10px; letter-spacing:4px;
+  color:var(--orange); margin-bottom:12px; display:flex; align-items:center; gap:10px;
+}
+.section-num::before { content:''; width:20px; height:1px; background:var(--orange); }
+.section-title {
+  font-family:var(--font-title); font-size:clamp(20px,3vw,36px);
+  font-weight:700; letter-spacing:2px; line-height:1.2; margin-bottom:12px;
+}
+.section-sub { font-size:15px; color:var(--muted); max-width:600px; line-height:1.6; }
+
+/* ── MODE TABS ── */
+.mode-tabs { display:flex; gap:6px; margin-bottom:40px; flex-wrap:wrap; }
+.mode-tab {
+  font-family:var(--font-title); font-size:10px; letter-spacing:2px;
+  padding:10px 20px; border-radius:2px; cursor:pointer; transition:all .2s;
+  border:1px solid var(--border2); background:var(--card); color:var(--muted);
+}
+.mode-tab:hover { border-color:var(--orange); color:var(--orange); }
+.mode-tab.active { background:var(--orange); color:#000; border-color:var(--orange); font-weight:700; }
+
+/* ── 3D VIEWER ── */
+.viewer-wrap {
+  display:grid; grid-template-columns:1fr 280px; gap:20px; align-items:start;
+}
+.viewer-main {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:4px; position:relative; overflow:hidden;
+  aspect-ratio:16/9;
+}
+#main3d { width:100%; height:100%; display:block; }
+.viewer-overlay {
+  position:absolute; top:0; left:0; right:0;
+  padding:14px 18px;
+  background:linear-gradient(to bottom, rgba(8,8,15,.8), transparent);
+  display:flex; justify-content:space-between; align-items:flex-start;
+  pointer-events:none;
+}
+.viewer-title { font-family:var(--font-title); font-size:11px; color:var(--orange); letter-spacing:2px; }
+.viewer-controls {
+  position:absolute; bottom:12px; left:50%; transform:translateX(-50%);
+  display:flex; gap:6px;
+}
+.vbtn {
+  font-family:var(--font-title); font-size:9px; letter-spacing:1px;
+  padding:7px 14px; border-radius:2px; cursor:pointer; transition:all .2s;
+  border:1px solid var(--border2); background:rgba(8,8,15,.8);
+  color:var(--muted); backdrop-filter:blur(6px); white-space:nowrap;
+}
+.vbtn:hover, .vbtn.on { border-color:var(--orange); color:var(--orange); }
+.viewer-sidebar { display:flex; flex-direction:column; gap:12px; }
+.sidebar-card {
+  background:var(--card); border:1px solid var(--border); border-radius:4px; padding:16px;
+}
+.sidebar-card h4 {
+  font-family:var(--font-title); font-size:10px; letter-spacing:2px;
+  color:var(--amber); margin-bottom:12px;
+}
+.part-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; cursor:pointer; padding:3px 6px; border-radius:2px; transition:background .15s; }
+.part-row:hover { background:rgba(255,98,0,.08); }
+.pdot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.pname { font-size:12px; color:#aaa; }
+.spec-row { display:flex; justify-content:space-between; margin-bottom:8px; font-size:12px; }
+.spec-row .sk { color:var(--muted); }
+.spec-row .sv { color:var(--text); font-weight:600; }
+.temp-gauge { margin-top:4px; }
+.tg-label { font-size:11px; color:var(--muted); margin-bottom:4px; }
+.tg-track { height:4px; background:#1a1a2a; border-radius:2px; overflow:hidden; margin-bottom:8px; }
+.tg-fill { height:100%; border-radius:2px; background:linear-gradient(90deg,var(--amber),var(--orange),var(--red)); transition:width 1s ease; }
+.tg-val { font-family:var(--font-title); font-size:22px; color:var(--orange); }
+
+/* ── PROCESS STEPS ── */
+.process-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:20px; }
+.step-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:4px; padding:24px; position:relative;
+  transition:border-color .2s, transform .2s;
+  cursor:pointer;
+}
+.step-card:hover { border-color:var(--orange); transform:translateY(-2px); }
+.step-card.active-step { border-color:var(--orange); border-left:3px solid var(--orange); }
+.step-num-badge {
+  font-family:var(--font-title); font-size:10px; letter-spacing:1px;
+  background:var(--orange); color:#000; width:28px; height:28px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:50%; margin-bottom:14px; font-weight:700;
+}
+.step-title { font-family:var(--font-title); font-size:13px; color:var(--amber); letter-spacing:1px; margin-bottom:10px; }
+.step-desc { font-size:13px; color:#aaa; line-height:1.7; margin-bottom:14px; }
+.step-params { display:flex; flex-wrap:wrap; gap:8px; }
+.param-chip {
+  font-size:11px; background:rgba(255,98,0,.1);
+  border:1px solid rgba(255,98,0,.3);
+  color:var(--orange); padding:3px 10px; border-radius:2px;
+  font-family:var(--font-title); letter-spacing:1px;
+}
+.step-connector {
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted); font-size:18px; padding:8px 0;
+}
+
+/* MODE CARDS */
+.mode-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.mode-card {
+  background:var(--card); border:1px solid var(--border); border-radius:4px;
+  overflow:hidden; transition:all .2s;
+}
+.mode-card:hover { border-color:var(--orange); }
+.mode-card-header {
+  padding:20px 24px; display:flex; align-items:center; gap:14px;
+  border-bottom:1px solid var(--border);
+}
+.mode-icon {
+  width:42px; height:42px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; flex-shrink:0;
+}
+.mode-card-title { font-family:var(--font-title); font-size:14px; letter-spacing:1px; }
+.mode-card-sub { font-size:12px; color:var(--muted); margin-top:3px; }
+.mode-card-body { padding:20px 24px; }
+.mode-feature { display:flex; gap:10px; margin-bottom:10px; font-size:13px; color:#aaa; }
+.mode-feature::before { content:'›'; color:var(--orange); }
+.mode-price {
+  font-family:var(--font-title); font-size:20px; color:var(--orange);
+  margin-top:16px; padding-top:16px; border-top:1px solid var(--border);
+}
+.mode-price span { font-size:12px; color:var(--muted); font-family:var(--font-body); }
+
+/* PIPE TYPES */
+.pipe-types-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.pipe-type-card {
+  background:var(--card); border:1px solid var(--border); border-radius:4px;
+  padding:24px 16px; text-align:center; transition:all .2s; cursor:pointer;
+}
+.pipe-type-card:hover, .pipe-type-card.sel { border-color:var(--orange); }
+.pipe-type-card svg { width:100%; max-width:120px; display:block; margin:0 auto 14px; }
+.pipe-type-name { font-family:var(--font-title); font-size:12px; color:var(--amber); letter-spacing:1px; margin-bottom:6px; }
+.pipe-type-desc { font-size:12px; color:var(--muted); line-height:1.5; }
+
+/* EQUIPMENT TABLE */
+.equip-table { width:100%; border-collapse:collapse; }
+.equip-table th {
+  background:rgba(255,98,0,.15); color:var(--orange);
+  font-family:var(--font-title); font-size:10px; letter-spacing:2px;
+  padding:12px 16px; text-align:left; border-bottom:2px solid var(--orange);
+}
+.equip-table td { padding:12px 16px; border-bottom:1px solid var(--border); font-size:13px; color:#bbb; }
+.equip-table tr:hover td { background:rgba(255,98,0,.04); }
+.equip-table .cat-row td { color:var(--orange); font-size:11px; letter-spacing:2px; font-family:var(--font-title); background:rgba(255,98,0,.06); padding:8px 16px; }
+.equip-table .total-row td { color:var(--yellow); font-weight:700; border-top:2px solid var(--orange); font-family:var(--font-title); font-size:14px; }
+.price-tag { color:var(--green); font-weight:600; }
+.tag { display:inline-block; font-size:10px; padding:2px 8px; border-radius:2px; margin-left:6px; font-family:var(--font-title); letter-spacing:1px; }
+.tag-req { background:rgba(255,98,0,.15); color:var(--orange); border:1px solid rgba(255,98,0,.3); }
+.tag-opt { background:rgba(0,230,118,.1); color:var(--green); border:1px solid rgba(0,230,118,.2); }
+
+/* PRODUCTIVITY */
+.prod-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+.calc-panel { background:var(--card); border:1px solid var(--border); border-radius:4px; padding:28px; }
+.calc-panel h3 { font-family:var(--font-title); font-size:13px; color:var(--amber); letter-spacing:2px; margin-bottom:24px; }
+.calc-row { margin-bottom:18px; }
+.calc-label { font-size:13px; color:var(--muted); margin-bottom:6px; }
+.calc-select, .calc-input {
+  width:100%; background:#0a0a12; border:1px solid var(--border2); color:var(--text);
+  padding:10px 14px; border-radius:2px; font-family:var(--font-body); font-size:14px;
+  outline:none; transition:border-color .2s;
+}
+.calc-select:focus, .calc-input:focus { border-color:var(--orange); }
+.calc-result {
+  background:rgba(255,98,0,.06); border:1px solid rgba(255,98,0,.2);
+  border-radius:4px; padding:20px; margin-top:20px;
+}
+.result-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.result-item .rval { font-family:var(--font-title); font-size:26px; color:var(--orange); }
+.result-item .rlbl { font-size:11px; color:var(--muted); margin-top:4px; letter-spacing:1px; }
+.timeline-panel { background:var(--card); border:1px solid var(--border); border-radius:4px; padding:28px; }
+.timeline-panel h3 { font-family:var(--font-title); font-size:13px; color:var(--amber); letter-spacing:2px; margin-bottom:24px; }
+.timeline-bar { margin-bottom:14px; }
+.tl-header { display:flex; justify-content:space-between; font-size:12px; color:#888; margin-bottom:5px; }
+.tl-track { height:10px; background:#1a1a2a; border-radius:2px; overflow:hidden; }
+.tl-fill { height:100%; border-radius:2px; transition:width .8s ease; }
+
+/* COST SUMMARY */
+.cost-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:30px; }
+.cost-card {
+  background:var(--card); border:1px solid var(--border); border-radius:4px;
+  padding:24px; text-align:center;
+  border-top:3px solid transparent;
+}
+.cost-card.c1 { border-top-color:var(--blue); }
+.cost-card.c2 { border-top-color:var(--orange); }
+.cost-card.c3 { border-top-color:var(--purple); }
+.cost-card .ctitle { font-family:var(--font-title); font-size:11px; color:var(--muted); letter-spacing:2px; margin-bottom:12px; }
+.cost-card .cval { font-family:var(--font-title); font-size:32px; margin-bottom:6px; }
+.cost-card.c1 .cval { color:var(--blue); }
+.cost-card.c2 .cval { color:var(--orange); }
+.cost-card.c3 .cval { color:var(--purple); }
+.cost-card .csub { font-size:12px; color:var(--muted); }
+.savings-box {
+  background:rgba(0,230,118,.06); border:1px solid rgba(0,230,118,.2);
+  border-radius:4px; padding:20px 28px; display:flex; align-items:center; gap:20px;
+}
+.savings-box .sico { font-size:28px; }
+.savings-box .stxt { font-size:14px; color:#aaa; line-height:1.6; }
+.savings-box strong { color:var(--green); }
+
+/* FOOTER */
+footer {
+  border-top:1px solid var(--border); padding:28px 60px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-title); font-size:9px; color:var(--muted); letter-spacing:2px;
+  max-width:1400px; margin:0 auto;
+}
+
+@media (max-width:900px) {
+  .hero { grid-template-columns:1fr; }
+  .hero-right { height:50vh; }
+  .section { padding:50px 24px; }
+  .hero-left { padding:40px 24px; }
+  .viewer-wrap { grid-template-columns:1fr; }
+  .mode-cards { grid-template-columns:1fr; }
+  .pipe-types-grid { grid-template-columns:repeat(2,1fr); }
+  .prod-grid { grid-template-columns:1fr; }
+  .cost-cards { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  footer { flex-direction:column; gap:10px; padding:24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">HDPE FUSION PRO</div>
+  <div class="nav-links">
+    <a onclick="scrollTo('s-viewer')">3D MODEL</a>
+    <a onclick="scrollTo('s-mode')">REJİMLƏR</a>
+    <a onclick="scrollTo('s-process')">PROSES</a>
+    <a onclick="scrollTo('s-equip')">AVADANLIQ</a>
+    <a onclick="scrollTo('s-prod')">MƏHSULDARlıq</a>
+    <a onclick="scrollTo('s-cost')">XƏRC</a>
+  </div>
+  <div class="nav-badge">v2.0 PRO</div>
+</nav>
+
+<div class="page">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">SİSTEM BAXIŞI</div>
+    <h1 class="hero-h1">
+      HDPE BORU
+      <span>BİRLƏŞDİRMƏ</span>
+      CİHAZI
+    </h1>
+    <p class="hero-sub">T-fitinq, 45°, 90° dirsək — ∅20mm-dən ∅200mm-ə qədər. Professional butt-fusion + extrusion hibrid texnologiyası. 3 iş rejimi.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="n">∅200</div><div class="l">MAKS DİAM</div></div>
+      <div class="hstat"><div class="n">250°</div><div class="l">ISI °C</div></div>
+      <div class="hstat"><div class="n">8–12</div><div class="l">ƏD/SAAT (T)</div></div>
+      <div class="hstat"><div class="n">3</div><div class="l">İŞ REJİMİ</div></div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo('s-viewer')">3D MODELİ GÖR</button>
+      <button class="btn-outline" onclick="scrollTo('s-process')">PROSESİ İZLƏ</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <canvas id="hero-canvas"></canvas>
+  </div>
+</section>
+
+<!-- 3D VIEWER -->
+<div id="s-viewer" style="max-width:1400px;margin:0 auto;padding:80px 60px;border-top:1px solid var(--border)">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <h2 class="section-title">İNTERAKTİV 3D MODEL</h2>
+    <p class="section-sub">Cihazı istənilən bucaqdan müayinə edin. Sürükle: fırlat · Scroll: zoom · Sağ-sürükle: sürüş</p>
+  </div>
+
+  <div class="mode-tabs" id="pipe-tabs">
+    <button class="mode-tab active" onclick="setPipeMode('T')">T-FİTİNQ</button>
+    <button class="mode-tab" onclick="setPipeMode('45')">45° DİRSƏK</button>
+    <button class="mode-tab" onclick="setPipeMode('90')">90° DİRSƏK</button>
+    <button class="mode-tab" onclick="setPipeMode('straight')">DÜZ BORU</button>
+  </div>
+
+  <div class="viewer-wrap">
+    <div class="viewer-main">
+      <canvas id="main3d"></canvas>
+      <div class="viewer-overlay">
+        <div class="viewer-title" id="vt">T-FİTİNQ REJİMİ — BİRLƏŞDİRMƏ</div>
+        <div id="heat-badge" style="font-family:var(--font-title);font-size:10px;letter-spacing:1px;opacity:0;transition:opacity .3s"></div>
+      </div>
+      <div class="viewer-controls">
+        <button class="vbtn" onclick="camView('iso')">İZO</button>
+        <button class="vbtn" onclick="camView('front')">ÖN</button>
+        <button class="vbtn" onclick="camView('top')">ÜSTDƏN</button>
+        <button class="vbtn" onclick="camView('side')">YANDAN</button>
+        <button class="vbtn" onclick="camView('back')">ARXADAN</button>
+        <button class="vbtn on" id="autoBtn" onclick="toggleAutoRot()">⟳ OTO</button>
+        <button class="vbtn" id="heatBtn" onclick="toggleHeat()">🔥 QIZDIRICI</button>
+        <button class="vbtn" id="wireBtn" onclick="toggleWire()">⬡ SXEM</button>
+      </div>
+    </div>
+    <div class="viewer-sidebar">
+      <div class="sidebar-card">
+        <h4>HİSSƏLƏR</h4>
+        <div class="part-row"><div class="pdot" style="background:#5577aa"></div><span class="pname">Əsas polad çərçivə</span></div>
+        <div class="part-row"><div class="pdot" style="background:#ff6200"></div><span class="pname">Sol mandal bloku</span></div>
+        <div class="part-row"><div class="pdot" style="background:#3399ff"></div><span class="pname">Sağ mandal bloku</span></div>
+        <div class="part-row"><div class="pdot" style="background:#ffa800"></div><span class="pname">Qızdırıcı plaka</span></div>
+        <div class="part-row"><div class="pdot" style="background:#00e676"></div><span class="pname">İdarəetmə paneli</span></div>
+        <div class="part-row"><div class="pdot" style="background:#9b59ff"></div><span class="pname">Hidravlik sıxıcı</span></div>
+        <div class="part-row"><div class="pdot" style="background:#1a4a1a"></div><span class="pname">HDPE boru / fitinq</span></div>
+        <div class="part-row"><div class="pdot" style="background:#cc3300"></div><span class="pname">Açılı adaptor yuvası</span></div>
+      </div>
+      <div class="sidebar-card">
+        <h4>ÖLÇÜLƏR</h4>
+        <div class="spec-row"><span class="sk">Uzunluq</span><span class="sv">1 200 mm</span></div>
+        <div class="spec-row"><span class="sk">En</span><span class="sv">480 mm</span></div>
+        <div class="spec-row"><span class="sk">Hündürlük</span><span class="sv">420 mm</span></div>
+        <div class="spec-row"><span class="sk">Çəki</span><span class="sv">~38–45 kg</span></div>
+        <div class="spec-row"><span class="sk">Ray uzunluğu</span><span class="sv">900 mm</span></div>
+      </div>
+      <div class="sidebar-card">
+        <h4>TEMPERATUR</h4>
+        <div class="temp-gauge">
+          <div class="tg-label">Plaka temp</div>
+          <div class="tg-track"><div class="tg-fill" id="tgfill" style="width:8%"></div></div>
+          <div class="tg-val" id="tgval">20°C</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODE CARDS -->
+<div id="s-mode" style="max-width:1400px;margin:0 auto;padding:80px 60px;border-top:1px solid var(--border)">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <h2 class="section-title">İŞ REJİMLƏRİ</h2>
+    <p class="section-sub">Cihaz 3 fərqli rejimi dəstəkləyir. Hər rejim müxtəlif birləşmə forması üçün optimallaşdırılmışdır.</p>
+  </div>
+  <div class="mode-cards">
+    <div class="mode-card">
+      <div class="mode-card-header">
+        <div class="mode-icon" style="background:rgba(255,98,0,.15)">🔶</div>
+        <div><div class="mode-card-title" style="color:var(--orange)">T-FİTİNQ REJİMİ</div><div class="mode-card-sub">Şaxəli birləşmə</div></div>
+      </div>
+      <div class="mode-card-body">
+        <div class="mode-feature">Əsas boru + şaquli şaxə birləşdirilir</div>
+        <div class="mode-feature">Açılı adaptor yuvası aktiv olur</div>
+        <div class="mode-feature">Hibrid metod — uç isitmə + qırıntı</div>
+        <div class="mode-feature">∅50–200mm çap diapazonu</div>
+        <div class="mode-feature">8–12 ədəd/saat (∅110)</div>
+        <div class="mode-price">8–12 <span>ədəd/saat</span></div>
+      </div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-card-header">
+        <div class="mode-icon" style="background:rgba(0,180,255,.15)">↗</div>
+        <div><div class="mode-card-title" style="color:var(--blue)">45° DİRSƏK REJİMİ</div><div class="mode-card-sub">Yön dəyişmə</div></div>
+      </div>
+      <div class="mode-card-body">
+        <div class="mode-feature">Mandal bloku 45° açıya çevrilir</div>
+        <div class="mode-feature">Butt-fusion əsas metod</div>
+        <div class="mode-feature">Yüksək sızdırmazlıq</div>
+        <div class="mode-feature">∅20–200mm diapazon</div>
+        <div class="mode-feature">12–18 ədəd/saat (∅110)</div>
+        <div class="mode-price">12–18 <span>ədəd/saat</span></div>
+      </div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-card-header">
+        <div class="mode-icon" style="background:rgba(155,89,255,.15)">↩</div>
+        <div><div class="mode-card-title" style="color:var(--purple)">90° DİRSƏK REJİMİ</div><div class="mode-card-sub">Tam dönüş</div></div>
+      </div>
+      <div class="mode-card-body">
+        <div class="mode-feature">Mandal bloku 90° çevrilir</div>
+        <div class="mode-feature">Tam bucaq birləşməsi</div>
+        <div class="mode-feature">ISO 21307 standartına uyğun</div>
+        <div class="mode-feature">∅20–200mm diapazon</div>
+        <div class="mode-feature">10–16 ədəd/saat (∅110)</div>
+        <div class="mode-price">10–16 <span>ədəd/saat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pipe type visual -->
+  <div style="margin-top:30px">
+    <div class="pipe-types-grid">
+      <div class="pipe-type-card sel" onclick="this.parentElement.querySelectorAll('.pipe-type-card').forEach(c=>c.classList.remove('sel'));this.classList.add('sel')">
+        <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="32" width="110" height="16" rx="2" fill="#1a3a1a" stroke="#3a7a3a" stroke-width="1.5"/>
+          <rect x="52" y="10" width="16" height="25" rx="2" fill="#1a2a3a" stroke="#3a5a8a" stroke-width="1.5"/>
+          <circle cx="60" cy="37" r="5" fill="#ff6200"/>
+          <text x="60" y="66" fill="#888" font-size="9" text-anchor="middle" font-family="Orbitron">T-FİTİNQ</text>
+        </svg>
+        <div class="pipe-type-name">T-FİTİNQ</div>
+        <div class="pipe-type-desc">3 yönlü şaxə birləşməsi</div>
+      </div>
+      <div class="pipe-type-card" onclick="this.parentElement.querySelectorAll('.pipe-type-card').forEach(c=>c.classList.remove('sel'));this.classList.add('sel')">
+        <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="34" width="55" height="14" rx="2" fill="#1a3a1a" stroke="#3a7a3a" stroke-width="1.5"/>
+          <rect x="73" y="8" width="14" height="42" rx="2" fill="#1a2a3a" stroke="#3a5a8a" stroke-width="1.5" transform="rotate(45 80 34)"/>
+          <circle cx="65" cy="41" r="5" fill="#ff6200"/>
+          <text x="60" y="70" fill="#888" font-size="9" text-anchor="middle" font-family="Orbitron">45°</text>
+        </svg>
+        <div class="pipe-type-name">45° DİRSƏK</div>
+        <div class="pipe-type-desc">Yön dəyişmə üçün</div>
+      </div>
+      <div class="pipe-type-card" onclick="this.parentElement.querySelectorAll('.pipe-type-card').forEach(c=>c.classList.remove('sel'));this.classList.add('sel')">
+        <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="36" width="50" height="14" rx="2" fill="#1a3a1a" stroke="#3a7a3a" stroke-width="1.5"/>
+          <rect x="55" y="8" width="14" height="45" rx="2" fill="#1a2a3a" stroke="#3a5a8a" stroke-width="1.5"/>
+          <circle cx="62" cy="43" r="5" fill="#ff6200"/>
+          <text x="60" y="70" fill="#888" font-size="9" text-anchor="middle" font-family="Orbitron">90°</text>
+        </svg>
+        <div class="pipe-type-name">90° DİRSƏK</div>
+        <div class="pipe-type-desc">Tam dönüş birləşməsi</div>
+      </div>
+      <div class="pipe-type-card" onclick="this.parentElement.querySelectorAll('.pipe-type-card').forEach(c=>c.classList.remove('sel'));this.classList.add('sel')">
+        <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="36" width="110" height="14" rx="2" fill="#1a3a1a" stroke="#3a7a3a" stroke-width="1.5"/>
+          <circle cx="60" cy="43" r="5" fill="#ff6200"/>
+          <text x="60" y="70" fill="#888" font-size="9" text-anchor="middle" font-family="Orbitron">DÜZ</text>
+        </svg>
+        <div class="pipe-type-name">DÜZ BORU</div>
+        <div class="pipe-type-desc">Xətti birləşmə</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS STEPS -->
+<div id="s-process" style="max-width:1400px;margin:0 auto;padding:80px 60px;border-top:1px solid var(--border)">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <h2 class="section-title">QURAŞDIRMA PROSESI</h2>
+    <p class="section-sub">Hər birləşmə tipi üçün addım-addım ardıcıllıq. T-fitinq üçün xüsusi mərhələlər.</p>
+  </div>
+
+  <div class="mode-tabs" id="proc-tabs">
+    <button class="mode-tab active" onclick="showProc('T',this)">T-FİTİNQ</button>
+    <button class="mode-tab" onclick="showProc('45',this)">45° DİRSƏK</button>
+    <button class="mode-tab" onclick="showProc('90',this)">90° DİRSƏK</button>
+  </div>
+
+  <div id="proc-T" class="proc-section">
+    <div class="process-grid">
+      <div class="step-card active-step">
+        <div class="step-num-badge">1</div>
+        <div class="step-title">HAZIRIQ VƏ ÖLÇMƏ</div>
+        <div class="step-desc">Əsas boru + şaxə boru mandallara yerləşdirilir. Əsas boruda şaxə üçün deşik açılır (delik açacaq). Şaxə borusunun ucu əsas boru çapına uyğun şəkildə emal edilir. Mərkəz oxları 0.5mm dəqiqliyi ilə uyğunlaşdırılır.</div>
+        <div class="step-params">
+          <span class="param-chip">Vaxt: 5–8 dəq</span>
+          <span class="param-chip">Dəqiqlik: ±0.5mm</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">2</div>
+        <div class="step-title">PLANŞALAMA</div>
+        <div class="step-desc">Planşa (düzlədici) ilə hər iki boru ucu eyni müstəviyə gətirilir. Boruların səthi hamarlanır. Plastik yonqarlar tamamilə təmizlənir — kir birləşmə möhkəmliyini azaldır.</div>
+        <div class="step-params">
+          <span class="param-chip">Vaxt: 1–2 dəq</span>
+          <span class="param-chip">Alet: Planşa bıçağı</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">3</div>
+        <div class="step-title">QIZDIRICINI QOYMAQ</div>
+        <div class="step-desc">Teflon örtüklü qızdırıcı plaka şaxə yuvası adaptoruyla birlikdə birləşmə nöqtəsinə yerləşdirilir. Termostat 235°C-ə qoyulur. İlkin kiçik basınç (0.05 MPa) kontakt üçün tətbiq edilir.</div>
+        <div class="step-params">
+          <span class="param-chip">Temp: 220–250°C</span>
+          <span class="param-chip">Basınc: 0.05 MPa</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">4</div>
+        <div class="step-title">ISINDİRMA MƏRHƏLƏSİ</div>
+        <div class="step-desc">HDPE səthi ərimə həddine çatır. Xarici qabarıq (bead) görünməyə başlayır. T-fitinq üçün həm əsas boruda həm şaxədə eyni anda isitmə tətbiq edilir. Diametrə görə vaxt cədvəlinə uyğun saxlanılır.</div>
+        <div class="step-params">
+          <span class="param-chip">∅110: 90–110s</span>
+          <span class="param-chip">∅160: 130–160s</span>
+          <span class="param-chip">∅200: 180–210s</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">5</div>
+        <div class="step-title">PLAKA ÇIXARILMASI — KRİTİK</div>
+        <div class="step-desc">Qızdırıcı plaka 3–5 saniyə ərzində çıxarılmalıdır. Bu pəncərə keçirsə material soyuyur, birləşmə zəifləyir. T-fitinq üçün şaxə adaptoru da eyni anda çıxarılır. Operator bu addımı əvvəlcədən məşq etməlidir.</div>
+        <div class="step-params">
+          <span class="param-chip">Vaxt: MAX 5 saniyə</span>
+          <span class="param-chip">⚠ KRİTİK ADDIM</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">6</div>
+        <div class="step-title">BİRLƏŞDİRMƏ VƏ SIXI</div>
+        <div class="step-desc">Şaxə boru əsas boruda açılmış deşiyə dəqiq yerləşdirilir, mandal sistemi 0.15 MPa basınç tətbiq edir. Hibrid üsul: qırıntı ekstruder nozzle vasitəsilə birləşmə zonasına əlavə doldurulur. Simetrik bead əmələ gəlir.</div>
+        <div class="step-params">
+          <span class="param-chip">Basınc: 0.15 MPa</span>
+          <span class="param-chip">Bead eni: ~10% çap</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">7</div>
+        <div class="step-title">SOYUMA — HAREKƏTSİZ</div>
+        <div class="step-desc">Birləşmə ISO 21307 cədvəlinə görə soyuyur. Bu müddətdə borular mütləq tərpədilmir — ən kiçik hərəkət molekulyar bağı pozur. Soyuma tamamlandıqda basınç sıfırlanır, mandal açılır.</div>
+        <div class="step-params">
+          <span class="param-chip">∅110: 6–8 dəq</span>
+          <span class="param-chip">∅160: 9–11 dəq</span>
+          <span class="param-chip">∅200: 12–15 dəq</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">8</div>
+        <div class="step-title">YOXLAMA VƏ TƏHVİL</div>
+        <div class="step-desc">Bead vizual yoxlanılır — simmetrik, çatlaqsız, bərabər olmalıdır. Sızdırmazlıq testi: 0.6 MPa, 30 dəqiqə saxlanılır. Sertifikasiya üçün birləşmə tarixi, temperaturu, operatoru qeyd edilir.</div>
+        <div class="step-params">
+          <span class="param-chip">Test: 0.6 MPa / 30 dəq</span>
+          <span class="param-chip">Vizual: ISO 13953</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="proc-45" class="proc-section" style="display:none">
+    <div class="process-grid">
+      <div class="step-card active-step">
+        <div class="step-num-badge">1</div>
+        <div class="step-title">MANDAL 45° QOYMAQ</div>
+        <div class="step-desc">Sağ mandal bloku 45° açıya döndərilir, kilit vida ilə sabitlənir. İki borunun ucları bir-birinə 45° bucaq altında baxır. Adaptor yuvası yerləşdirilir.</div>
+        <div class="step-params"><span class="param-chip">Açı: 45°±0.5°</span></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">2</div>
+        <div class="step-title">PLANŞALAMA</div>
+        <div class="step-desc">Hər iki uç planşa ilə hamarlanır. 45° üçün xüsusi açılı planşa bıçağı istifadə olunur — səthin mailliyinə uyğun kəsilir.</div>
+        <div class="step-params"><span class="param-chip">Alət: Açılı planşa</span></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">3</div>
+        <div class="step-title">ISINDİRMA</div>
+        <div class="step-desc">Standart butt-fusion prosesi. Plaka 235°C. İki ucun eyni anda qızması vacibdir — açı fərqi istilik paylanmasını minimal dəyişdirir.</div>
+        <div class="step-params"><span class="param-chip">Temp: 235°C</span><span class="param-chip">∅110: 90–110s</span></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">4</div>
+        <div class="step-title">BİRLƏŞDİRMƏ</div>
+        <div class="step-desc">Plaka çıxarıldıqdan sonra borular 45° bucaqda bir-birinə sıxılır. Bead əmələ gəlir. Soyuma zamanı bucaq dəyişməmə üçün mandal kilitlənmiş qalır.</div>
+        <div class="step-params"><span class="param-chip">Basınc: 0.15 MPa</span><span class="param-chip">Soyuma: 6–11 dəq</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="proc-90" class="proc-section" style="display:none">
+    <div class="process-grid">
+      <div class="step-card active-step">
+        <div class="step-num-badge">1</div>
+        <div class="step-title">MANDAL 90° QOYMAQ</div>
+        <div class="step-desc">Sağ mandal bloku 90° döndərilir — iki boru bir-birinə perpendikulyar baxır. Daha geniş plaka erişim sahəsi lazımdır, yan adaptor qoyulur.</div>
+        <div class="step-params"><span class="param-chip">Açı: 90°±0.5°</span></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">2</div>
+        <div class="step-title">XÜSUSİ PLAKA</div>
+        <div class="step-desc">90° üçün L-şəkilli qızdırıcı plaka istifadə edilir. Bu plaka hər iki ucu eyni anda isidə bilir. Standart plaka bu açı üçün çatışmır.</div>
+        <div class="step-params"><span class="param-chip">Alət: L-plaka</span></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">3</div>
+        <div class="step-title">ISINDİRMA VƏ BİRLƏŞDİRMƏ</div>
+        <div class="step-desc">Eyni butt-fusion prosesi, 90° bucaqda. Daha çox basınc gücü tələb edir çünki sıxma yolu uzundur. Hibrid extrusion əlavə möhkəmlik verir.</div>
+        <div class="step-params"><span class="param-chip">Basınc: 0.18 MPa</span><span class="param-chip">∅110: 95–115s</span></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">4</div>
+        <div class="step-title">SOYUMA VƏ YOXLAMA</div>
+        <div class="step-desc">90° birləşmə üçün soyuma vaxtı bir qədər uzundur — gərginlik paylanması fərqlidir. Bead xüsusilə diqqətlə yoxlanılır, bucaq xarici ölçülərlə təsdiqlənir.</div>
+        <div class="step-params"><span class="param-chip">+15% artıq soyuma</span><span class="param-chip">Bucaq yoxlama: ±1°</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EQUIPMENT -->
+<div id="s-equip" style="max-width:1400px;margin:0 auto;padding:80px 60px;border-top:1px solid var(--border)">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <h2 class="section-title">LAZIM OLAN AVADANLIQ</h2>
+    <p class="section-sub">Tam avadanlıq siyahısı, qiymətlər və prioritetlər. Məcburi / istəyə bağlı ayrılmışdır.</p>
+  </div>
+  <table class="equip-table">
+    <thead>
+      <tr>
+        <th>AVADANLIQ</th>
+        <th>TƏSVİR / XÜSUSİYYƏT</th>
+        <th>MİQDAR</th>
+        <th>QİYMƏT (AZN)</th>
+        <th>STATUS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="cat-row"><td colspan="5">▸ ÇƏRÇIVƏ VƏ MEXANİKA</td></tr>
+      <tr><td>Polad profil çərçivə</td><td>40×40mm qapalı profil, qaynaq edilmiş</td><td>1 dəst (~6m)</td><td class="price-tag">100–140</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>Sürüşmə relsi (2 ədəd)</td><td>Xətti ray, 900mm, yük 100kg</td><td>2 ədəd</td><td class="price-tag">80–120</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>Sol mandal bloku</td><td>Sabit mandal, polad, vida sıxıcı</td><td>1 ədəd</td><td class="price-tag">60–90</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>Sağ mandal bloku (döndərilən)</td><td>45°/90°/T üçün açılı kilit sistemi</td><td>1 ədəd</td><td class="price-tag">90–130</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>Vintli pres mexanizmi</td><td>M30 vida, 5 ton gücü</td><td>1 ədəd</td><td class="price-tag">50–80</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>Hidravlik silindr (əlavə)</td><td>20 ton, manometrlə</td><td>1 ədəd</td><td class="price-tag">150–220</td><td><span class="tag tag-opt">İSTƏYƏ BAĞLI</span></td></tr>
+
+      <tr class="cat-row"><td colspan="5">▸ ISITMA SİSTEMİ</td></tr>
+      <tr><td>Düz qızdırıcı plaka (∅200-ə qədər)</td><td>Teflon örtüklü alüminium, 450×450mm</td><td>1 ədəd</td><td class="price-tag">140–200</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>L-şəkilli plaka (90° üçün)</td><td>Teflon örtüklü, iki tərəfli</td><td>1 ədəd</td><td class="price-tag">100–150</td><td><span class="tag tag-opt">İSTƏYƏ BAĞLI</span></td></tr>
+      <tr><td>Isıtma spiralı / elementi</td><td>3kW, 220V, inox qoruma</td><td>2 ədəd</td><td class="price-tag">50–80</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>PID termostat (rəqəmsal)</td><td>±1°C dəqiqlik, K-tipi termocüt girişi</td><td>1 ədəd</td><td class="price-tag">50–90</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>K-tipi termocüt</td><td>Plaka daxili sensor, 0–400°C</td><td>2 ədəd</td><td class="price-tag">20–35</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+
+      <tr class="cat-row"><td colspan="5">▸ PLANŞA SİSTEMİ</td></tr>
+      <tr><td>Elektrikli planşa (düzlədici)</td><td>220V, 300W, ∅200mm üçün</td><td>1 ədəd</td><td class="price-tag">80–120</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>Açılı planşa bıçağı 45°</td><td>HSS, dəyişdirilə bilən</td><td>1 dəst</td><td class="price-tag">30–50</td><td><span class="tag tag-opt">İSTƏYƏ BAĞLI</span></td></tr>
+      <tr><td>Delik açacaq (T üçün)</td><td>Dəlik açma aleti, ∅50–200mm</td><td>1 ədəd</td><td class="price-tag">40–70</td><td><span class="tag tag-req">T REJİMİ</span></td></tr>
+
+      <tr class="cat-row"><td colspan="5">▸ EXTRUSİON BLOKU (HİBRİD METOD)</td></tr>
+      <tr><td>Mini ekstruder nozzle</td><td>Metal borucuq + spiral ısıtma, ∅6mm</td><td>1 ədəd</td><td class="price-tag">60–100</td><td><span class="tag tag-opt">İSTƏYƏ BAĞLI</span></td></tr>
+      <tr><td>Qırıntı dozator</td><td>Manuel piston, tutum 200q</td><td>1 ədəd</td><td class="price-tag">30–50</td><td><span class="tag tag-opt">İSTƏYƏ BAĞLI</span></td></tr>
+
+      <tr class="cat-row"><td colspan="5">▸ ELEKTRİK VƏ İDARƏETMƏ</td></tr>
+      <tr><td>İdarəetmə paneli korpusu</td><td>IP54, metal, 300×250mm</td><td>1 ədəd</td><td class="price-tag">40–60</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>Timer rele (isitmə üçün)</td><td>0–999 san, rəqəmsal</td><td>1 ədəd</td><td class="price-tag">20–35</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>Sigorta bloku + kontaktor</td><td>20A, 3-fazlı qorunma</td><td>1 dəst</td><td class="price-tag">35–55</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>Kabel + kabelaj</td><td>2.5mm², ısıya davamlı, 5m</td><td>1 dəst</td><td class="price-tag">25–40</td><td><span class="tag tag-req">MƏCBURI</span></td></tr>
+      <tr><td>Arduino/PLC avtomatika</td><td>Tam avto rejim üçün</td><td>1 ədəd</td><td class="price-tag">80–150</td><td><span class="tag tag-opt">TAM AVTO</span></td></tr>
+
+      <tr class="total-row">
+        <td colspan="3">MƏCBURI HİSSƏLƏR CƏMİ (MANUAL)</td>
+        <td>610–940 AZN</td><td></td>
+      </tr>
+      <tr class="total-row" style="border-top:none">
+        <td colspan="3">TAM HİBRİD (T + 45° + 90°) CƏMİ</td>
+        <td>850–1 250 AZN</td><td></td>
+      </tr>
+      <tr class="total-row" style="border-top:none">
+        <td colspan="3">TAM AVTOMATİK VERSİYA</td>
+        <td>1 350–1 900 AZN</td><td></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- PRODUCTIVITY -->
+<div id="s-prod" style="max-width:1400px;margin:0 auto;padding:80px 60px;border-top:1px solid var(--border)">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <h2 class="section-title">MƏHSULDARlıq HESABATI</h2>
+    <p class="section-sub">Diametr, iş növü və operator sayına görə saatlıq/günlük çıxış hesablaması.</p>
+  </div>
+  <div class="prod-grid">
+    <div class="calc-panel">
+      <h3>HESABLAYICI</h3>
+      <div class="calc-row">
+        <div class="calc-label">Birləşmə növü</div>
+        <select class="calc-select" id="calcType" onchange="calcProd()">
+          <option value="T">T-Fitinq</option>
+          <option value="45">45° Dirsək</option>
+          <option value="90">90° Dirsək</option>
+          <option value="str">Düz boru</option>
+        </select>
+      </div>
+      <div class="calc-row">
+        <div class="calc-label">Boru diametri</div>
+        <select class="calc-select" id="calcDiam" onchange="calcProd()">
+          <option value="50">∅50mm</option>
+          <option value="75">∅75mm</option>
+          <option value="110" selected>∅110mm</option>
+          <option value="160">∅160mm</option>
+          <option value="200">∅200mm</option>
+        </select>
+      </div>
+      <div class="calc-row">
+        <div class="calc-label">Operator sayı</div>
+        <select class="calc-select" id="calcOps" onchange="calcProd()">
+          <option value="1">1 nəfər</option>
+          <option value="2" selected>2 nəfər</option>
+          <option value="3">3 nəfər</option>
+        </select>
+      </div>
+      <div class="calc-row">
+        <div class="calc-label">Gündəlik iş saatı</div>
+        <input type="number" class="calc-input" id="calcHours" value="8" min="1" max="16" onchange="calcProd()">
+      </div>
+      <div class="calc-result">
+        <div class="result-grid">
+          <div class="result-item"><div class="rval" id="rph">—</div><div class="rlbl">ƏD/SAAT</div></div>
+          <div class="result-item"><div class="rval" id="rpd">—</div><div class="rlbl">ƏD/GÜN</div></div>
+          <div class="result-item"><div class="rval" id="cyclet">—</div><div class="rlbl">DÖVR VX (dəq)</div></div>
+          <div class="result-item"><div class="rval" id="rpw">—</div><div class="rlbl">ƏD/HƏFTƏ</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-panel">
+      <h3>VAXT DİAQRAMI (BİR DÖVR)</h3>
+      <div id="timeline-bars"></div>
+    </div>
+  </div>
+</div>
+
+<!-- COST SUMMARY -->
+<div id="s-cost" style="max-width:1400px;margin:0 auto;padding:80px 60px;border-top:1px solid var(--border)">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <h2 class="section-title">XƏRC ANALİZİ</h2>
+    <p class="section-sub">Quraşdırma xərci, işləmə xərci və qənaət imkanları.</p>
+  </div>
+  <div class="cost-cards">
+    <div class="cost-card c1">
+      <div class="ctitle">MANUAL VERSİYA</div>
+      <div class="cval">610–940</div>
+      <div class="csub">AZN — əsas konfiqurasiya</div>
+    </div>
+    <div class="cost-card c2">
+      <div class="ctitle">HİBRİD (T+45°+90°)</div>
+      <div class="cval">850–1 250</div>
+      <div class="csub">AZN — tövsiyə edilən</div>
+    </div>
+    <div class="cost-card c3">
+      <div class="ctitle">TAM AVTOMATİK</div>
+      <div class="cval">1 350–1 900</div>
+      <div class="csub">AZN — maksimal</div>
+    </div>
+  </div>
+
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:28px;margin-bottom:20px">
+    <h3 style="font-family:var(--font-title);font-size:13px;color:var(--amber);letter-spacing:2px;margin-bottom:20px">İŞLƏMƏ XƏRCİ (1 ƏD ÜÇÜN)</h3>
+    <table class="equip-table">
+      <thead><tr><th>XƏRC NÖVİ</th><th>∅110</th><th>∅160</th><th>∅200</th><th>QEYD</th></tr></thead>
+      <tbody>
+        <tr><td>Elektrik (isitmə)</td><td>~0.08 AZN</td><td>~0.14 AZN</td><td>~0.22 AZN</td><td>3kW, 0.12 AZN/kWh</td></tr>
+        <tr><td>İşçi vaxtı (2 nəfər)</td><td>~0.60 AZN</td><td>~0.95 AZN</td><td>~1.40 AZN</td><td>5 AZN/saat hesabı</td></tr>
+        <tr><td>Plaka aşınması</td><td>~0.05 AZN</td><td>~0.05 AZN</td><td>~0.06 AZN</td><td>3000 dövr ömrü</td></tr>
+        <tr><td>Digər sərfiyyat</td><td>~0.10 AZN</td><td>~0.12 AZN</td><td>~0.15 AZN</td><td>Planşa, yağlama</td></tr>
+        <tr class="total-row"><td>CƏMİ (1 ədəd)</td><td>~0.83 AZN</td><td>~1.26 AZN</td><td>~1.83 AZN</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="savings-box">
+    <div class="sico">💡</div>
+    <div class="stxt">
+      <strong>Qənaət üsulları:</strong> Köhnə metaldan çərçivə → <strong>-120 AZN</strong> · Vintli pres (hidravlik əvəzinə) → <strong>-70 AZN</strong> · Analog termostat → <strong>-40 AZN</strong> · Əl planşa → <strong>-50 AZN</strong><br>
+      Minimum konfiqurasiya ilə cihazı <strong>450–580 AZN</strong>-ə hazırlamaq mümkündür.
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>HDPE FUSION PRO — SİSTEM BAXIŞI</span>
+  <span>ISO 21307 · ISO 13953 · ∅20–200mm</span>
+  <span>T-FİTİNQ | 45° | 90° | DÜZ</span>
+</footer>
+
+</div><!-- end .page -->
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ═══════════════════════════════
+//  SHARED 3D BUILDER FUNCTION
+// ═══════════════════════════════
+function buildMachine(canvasEl, opts) {
+  opts = opts || {};
+  const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x08080f);
+  scene.fog = new THREE.Fog(0x08080f, 10, 22);
+
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 100);
+  camera.position.set(3.8, 2.2, 3.8);
+
+  const parent = canvasEl.parentElement;
+  function resize() {
+    const W = parent.clientWidth || 800, H = parent.clientHeight || 450;
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Lights
+  scene.add(new THREE.AmbientLight(0x1a1a2a, 2));
+  const dL = new THREE.DirectionalLight(0xffffff, 3);
+  dL.position.set(5, 7, 4); dL.castShadow = true;
+  dL.shadow.mapSize.set(2048, 2048);
+  dL.shadow.camera.left = -5; dL.shadow.camera.right = 5;
+  dL.shadow.camera.top = 5; dL.shadow.camera.bottom = -5;
+  scene.add(dL);
+  scene.add(Object.assign(new THREE.DirectionalLight(0x334488, 1.0), { position: new THREE.Vector3(-4, 2, -3) }));
+  scene.add(Object.assign(new THREE.DirectionalLight(0xff5500, 0.5), { position: new THREE.Vector3(0, 1, -5) }));
+
+  // Materials
+  const M = {
+    steel:    new THREE.MeshStandardMaterial({ color:0x2c2c3a, roughness:0.45, metalness:0.85 }),
+    dark:     new THREE.MeshStandardMaterial({ color:0x161620, roughness:0.55, metalness:0.75 }),
+    rail:     new THREE.MeshStandardMaterial({ color:0x303050, roughness:0.25, metalness:0.95 }),
+    orange:   new THREE.MeshStandardMaterial({ color:0xee5500, roughness:0.3, metalness:0.25, emissive:0x330e00, emissiveIntensity:0.4 }),
+    blue:     new THREE.MeshStandardMaterial({ color:0x0055bb, roughness:0.35, metalness:0.3 }),
+    plate:    new THREE.MeshStandardMaterial({ color:0xcc4400, roughness:0.2, metalness:0.6, emissive:0x441100, emissiveIntensity:0.5 }),
+    tefl:     new THREE.MeshStandardMaterial({ color:0xddccaa, roughness:0.06, metalness:0.0 }),
+    green:    new THREE.MeshStandardMaterial({ color:0x002a18, roughness:0.6, metalness:0.1 }),
+    gLED:     new THREE.MeshStandardMaterial({ color:0x00ff77, emissive:0x00ff77, emissiveIntensity:1.2, roughness:0.05 }),
+    rLED:     new THREE.MeshStandardMaterial({ color:0xff2233, emissive:0xff2233, emissiveIntensity:1.2, roughness:0.05 }),
+    aLED:     new THREE.MeshStandardMaterial({ color:0xffaa00, emissive:0xffaa00, emissiveIntensity:1.0, roughness:0.05 }),
+    pipe:     new THREE.MeshStandardMaterial({ color:0x191919, roughness:0.75, metalness:0.0 }),
+    pipeIn:   new THREE.MeshStandardMaterial({ color:0x070710, roughness:0.9 }),
+    rubber:   new THREE.MeshStandardMaterial({ color:0x0f0f0f, roughness:0.95, metalness:0.0 }),
+    purple:   new THREE.MeshStandardMaterial({ color:0x5511bb, roughness:0.3, metalness:0.5 }),
+    tee:      new THREE.MeshStandardMaterial({ color:0x181820, roughness:0.65, metalness:0.15 }),
+    screen:   new THREE.MeshStandardMaterial({ color:0x001a0e, roughness:0.4, emissive:0x003311, emissiveIntensity:0.7 }),
+    scrGlow:  new THREE.MeshStandardMaterial({ color:0x00ff88, emissive:0x00ff88, emissiveIntensity:0.8, roughness:0.05 }),
+    red:      new THREE.MeshStandardMaterial({ color:0xcc2200, roughness:0.4, metalness:0.2 }),
+  };
+
+  function bx(w,h,d,mat,x,y,z,rx,ry,rz) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat);
+    m.position.set(x||0,y||0,z||0);
+    if(rx!=null)m.rotation.x=rx; if(ry!=null)m.rotation.y=ry; if(rz!=null)m.rotation.z=rz;
+    m.castShadow=true; m.receiveShadow=true; return m;
+  }
+  function cy(rt,rb,h,seg,mat,x,y,z,rx,ry,rz) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||24), mat);
+    m.position.set(x||0,y||0,z||0);
+    if(rx!=null)m.rotation.x=rx; if(ry!=null)m.rotation.y=ry; if(rz!=null)m.rotation.z=rz;
+    m.castShadow=true; m.receiveShadow=true; return m;
+  }
+
+  const root = new THREE.Group();
+  scene.add(root);
+
+  // ── FLOOR ──
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12,12),
+    new THREE.MeshStandardMaterial({color:0x0c0c14, roughness:0.85}));
+  floor.rotation.x=-Math.PI/2; floor.position.y=-0.02; floor.receiveShadow=true;
+  scene.add(floor);
+  const grid = new THREE.GridHelper(8,40,0x16162a,0x111122);
+  grid.position.y=-0.015; scene.add(grid);
+
+  // ── FRAME ──
+  const frame = new THREE.Group();
+  // Base plate
+  frame.add(bx(2.6,0.055,0.5,M.dark));
+  // Legs 4
+  [[-1.2,-0.2],[1.2,-0.2],[-1.2,0.2],[1.2,0.2]].forEach(([x,z])=>{
+    frame.add(bx(0.055,0.2,0.055,M.dark,x,-0.128,z));
+  });
+  // Rails
+  [0.18,-0.18].forEach(z=>{
+    frame.add(bx(2.6,0.04,0.04,M.rail,0,0.048,z));
+  });
+  // Cross bars
+  [-1.0,0,1.0].forEach(x=>{
+    frame.add(bx(0.04,0.04,0.36,M.rail,x,0.048,0));
+  });
+  frame.position.y=0.128;
+  root.add(frame);
+
+  // ── LEFT CLAMP (orange) ──
+  const lClamp=new THREE.Group();
+  lClamp.add(bx(0.30,0.34,0.42,M.orange));
+  lClamp.add(bx(0.28,0.065,0.40,M.dark,0,0.155,0));
+  lClamp.add(bx(0.28,0.065,0.40,M.dark,0,-0.155,0));
+  [0.14,-0.14].forEach(z=>{
+    lClamp.add(cy(0.02,0.02,0.18,12,M.steel,0,0,z,Math.PI/2));
+    lClamp.add(cy(0.032,0.032,0.035,6,M.dark,0,0,z+0.095,Math.PI/2));
+  });
+  lClamp.add(cy(0.10,0.10,0.34,24,M.pipeIn,0,0,0,0,0,Math.PI/2));
+  // side handle
+  lClamp.add(bx(0.04,0.26,0.04,M.steel,-0.18,0,0));
+  lClamp.add(cy(0.022,0.022,0.13,8,M.rubber,-0.18,0.06,0,Math.PI/2));
+  lClamp.position.set(-0.9,0.35,0);
+  root.add(lClamp);
+
+  // ── RIGHT CLAMP (blue, rotatable) ──
+  const rClamp=new THREE.Group();
+  rClamp.add(bx(0.30,0.34,0.42,M.blue));
+  rClamp.add(bx(0.28,0.065,0.40,M.dark,0,0.155,0));
+  rClamp.add(bx(0.28,0.065,0.40,M.dark,0,-0.155,0));
+  [0.14,-0.14].forEach(z=>{
+    rClamp.add(cy(0.02,0.02,0.18,12,M.steel,0,0,z,Math.PI/2));
+    rClamp.add(cy(0.032,0.032,0.035,6,M.dark,0,0,z+0.095,Math.PI/2));
+  });
+  rClamp.add(cy(0.10,0.10,0.34,24,M.pipeIn,0,0,0,0,0,Math.PI/2));
+  rClamp.add(bx(0.04,0.26,0.04,M.steel,0.18,0,0));
+  rClamp.add(cy(0.022,0.022,0.13,8,M.rubber,0.18,0.06,0,Math.PI/2));
+  // rotation pivot
+  const rClampPivot=new THREE.Group();
+  rClampPivot.add(rClamp);
+  rClampPivot.position.set(0.9,0.35,0);
+  root.add(rClampPivot);
+
+  // ── HEATING PLATE ──
+  const plateGroup=new THREE.Group();
+  const plateMesh=bx(0.07,0.40,0.50,M.plate);
+  plateGroup.add(plateMesh);
+  plateGroup.add(bx(0.074,0.38,0.48,M.tefl));
+  for(let i=-4;i<=4;i++){
+    plateGroup.add(bx(0.076,0.006,0.46,new THREE.MeshStandardMaterial({color:0x774400,roughness:0.2,metalness:0.6}),0,i*0.043,0));
+  }
+  plateGroup.add(cy(0.011,0.011,0.12,8,M.steel,0,0.22,0.28));
+  plateGroup.add(bx(0.055,0.07,0.055,M.dark,0,0.255,0));
+  const heatLight=new THREE.PointLight(0xff6600,0,2.0);
+  plateGroup.add(heatLight);
+  plateGroup.position.set(0,0.35,0);
+  root.add(plateGroup);
+
+  // ── PRESS ──
+  const pressG=new THREE.Group();
+  pressG.add(cy(0.065,0.07,0.55,16,M.purple,0,0,0));
+  pressG.add(cy(0.028,0.028,0.32,12,M.steel,0,-0.33,0));
+  pressG.add(cy(0.082,0.082,0.045,16,M.dark,0,0.3,0));
+  pressG.add(cy(0.11,0.11,0.035,16,M.dark,0,-0.3,0));
+  pressG.add(cy(0.013,0.013,0.09,8,M.rubber,0.075,0.1,0,0,0,Math.PI/2));
+  pressG.position.set(0,0.22,0.32);
+  pressG.rotation.x=-Math.PI/2;
+  root.add(pressG);
+
+  // ── CONTROL PANEL ──
+  const panG=new THREE.Group();
+  panG.add(bx(0.36,0.30,0.09,M.green));
+  panG.add(bx(0.22,0.11,0.022,M.screen,0,0.05,0.044));
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(0.20,0.09),M.scrGlow);
+  sg.position.set(0,0.05,0.052); panG.add(sg);
+  [[0.11,-0.05,M.gLED],[0.11,-0.07,M.gLED],[0.11,-0.09,M.rLED],[-0.11,-0.05,M.aLED],[-0.11,-0.08,M.gLED]].forEach(([x,y,m])=>{
+    panG.add(cy(0.009,0.009,0.018,8,m,x,y,0.046));
+  });
+  [-0.09,0.09].forEach(x=>{
+    panG.add(cy(0.024,0.024,0.032,12,M.dark,x,-0.08,0.044));
+    panG.add(cy(0.009,0.009,0.042,6,M.steel,x,-0.08,0.062));
+  });
+  panG.add(cy(0.02,0.02,0.022,12,M.rLED,0,-0.08,0.044));
+  panG.position.set(-1.02,0.54,0);
+  panG.rotation.y=Math.PI/7;
+  root.add(panG);
+
+  // ── PIPES ──
+  const pipeG=new THREE.Group();
+  // Left pipe
+  const lp=new THREE.Group();
+  lp.add(cy(0.095,0.095,0.8,24,M.pipe,0,0,0,0,0,Math.PI/2));
+  lp.add(cy(0.079,0.079,0.82,24,M.pipeIn,0,0,0,0,0,Math.PI/2));
+  lp.add(cy(0.097,0.097,0.014,24,M.steel,0,0,0.41,0,0,Math.PI/2));
+  lp.position.set(-1.25,0.35,0);
+  pipeG.add(lp);
+
+  // Right pipe / fitting (changes per mode)
+  const rpGroup=new THREE.Group();
+  rpGroup.position.set(1.25,0.35,0);
+
+  // straight pipe (default)
+  const rpStraight=new THREE.Group();
+  rpStraight.add(cy(0.095,0.095,0.8,24,M.pipe,0,0,0,0,0,Math.PI/2));
+  rpStraight.add(cy(0.079,0.079,0.82,24,M.pipeIn,0,0,0,0,0,Math.PI/2));
+  rpStraight.add(cy(0.097,0.097,0.014,24,M.steel,0,0,-0.41,0,0,Math.PI/2));
+  rpGroup.add(rpStraight);
+
+  // T fitting
+  const rpT=new THREE.Group();
+  rpT.add(bx(0.22,0.22,0.44,M.tee));
+  rpT.add(cy(0.098,0.098,0.44,24,M.pipeIn,0,0,0,0,0,Math.PI/2));
+  rpT.add(bx(0.22,0.24,0.22,M.tee,0,0.22,0));
+  rpT.add(cy(0.098,0.098,0.24,24,M.pipeIn,0,0.22,0));
+  rpT.add(cy(0.112,0.112,0.024,24,M.steel,0,0,-0.22,0,0,Math.PI/2));
+  rpT.add(cy(0.112,0.112,0.024,24,M.steel,0,0,0.22,0,0,Math.PI/2));
+  rpT.add(cy(0.112,0.112,0.024,24,M.steel,0,0.35,0));
+  rpT.visible=false;
+  rpGroup.add(rpT);
+
+  // 45 deg elbow
+  const rp45=new THREE.Group();
+  const body45=new THREE.Group();
+  body45.add(cy(0.11,0.11,0.18,24,M.tee,0,0,0));
+  body45.add(cy(0.09,0.09,0.20,24,M.pipeIn,0,0,0));
+  body45.add(cy(0.11,0.11,0.18,24,M.tee,0,0,0,0,0,Math.PI/2));
+  body45.add(cy(0.09,0.09,0.20,24,M.pipeIn,0,0,0,0,0,Math.PI/2));
+  body45.rotation.z=-Math.PI/8;
+  rp45.add(body45);
+  rp45.visible=false;
+  rpGroup.add(rp45);
+
+  // 90 deg elbow
+  const rp90=new THREE.Group();
+  rp90.add(cy(0.11,0.11,0.2,24,M.tee,0,0,0,0,0,Math.PI/2));
+  rp90.add(cy(0.09,0.09,0.22,24,M.pipeIn,0,0,0,0,0,Math.PI/2));
+  rp90.add(cy(0.11,0.11,0.22,24,M.tee,0,0.11,0));
+  rp90.add(cy(0.09,0.09,0.24,24,M.pipeIn,0,0.11,0));
+  rp90.add(bx(0.12,0.12,0.12,M.tee,0,0,0));
+  rp90.visible=false;
+  rpGroup.add(rp90);
+
+  pipeG.add(rpGroup);
+  root.add(pipeG);
+
+  // Shadow catcher
+  const shadowMesh=new THREE.Mesh(
+    new THREE.PlaneGeometry(5,2),
+    new THREE.MeshStandardMaterial({color:0x05050d,roughness:0.9,opacity:0.8,transparent:true})
+  );
+  shadowMesh.rotation.x=-Math.PI/2;
+  shadowMesh.position.y=-0.019;
+  shadowMesh.receiveShadow=true;
+  scene.add(shadowMesh);
+
+  // ── ORBIT ──
+  let autoRot=true, isDrag=false, isRDrag=false;
+  let pX=0,pY=0;
+  let theta=0.9, phi=0.52, radius=4.2;
+  let tTheta=theta, tPhi=phi, tRadius=radius;
+  const panOff=new THREE.Vector3(), tPan=new THREE.Vector3();
+  let isWire=false;
+  let plateOn=false;
+
+  const cv=canvasEl;
+  cv.addEventListener('mousedown',e=>{isDrag=true;isRDrag=e.button===2;pX=e.clientX;pY=e.clientY;autoRot=false;e.preventDefault();});
+  cv.addEventListener('contextmenu',e=>e.preventDefault());
+  window.addEventListener('mouseup',()=>isDrag=false);
+  window.addEventListener('mousemove',e=>{
+    if(!isDrag)return;
+    const dx=(e.clientX-pX)*0.009,dy=(e.clientY-pY)*0.009;
+    if(isRDrag){tPan.x-=dx*0.4;tPan.y+=dy*0.4;}
+    else{tTheta-=dx;tPhi=Math.max(0.08,Math.min(1.42,tPhi+dy));}
+    pX=e.clientX;pY=e.clientY;
+  });
+  cv.addEventListener('wheel',e=>{tRadius=Math.max(1.5,Math.min(9,tRadius+e.deltaY*0.005));e.preventDefault();},{passive:false});
+  let lTX=0,lTY=0,lPD=0;
+  cv.addEventListener('touchstart',e=>{
+    autoRot=false;
+    if(e.touches.length===1){lTX=e.touches[0].clientX;lTY=e.touches[0].clientY;}
+    if(e.touches.length===2)lPD=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    e.preventDefault();
+  },{passive:false});
+  cv.addEventListener('touchmove',e=>{
+    if(e.touches.length===1){
+      const dx=(e.touches[0].clientX-lTX)*0.009,dy=(e.touches[0].clientY-lTY)*0.009;
+      tTheta-=dx;tPhi=Math.max(0.08,Math.min(1.42,tPhi+dy));
+      lTX=e.touches[0].clientX;lTY=e.touches[0].clientY;
+    }
+    if(e.touches.length===2){
+      const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      tRadius=Math.max(1.5,Math.min(9,tRadius-(d-lPD)*0.01));lPD=d;
+    }
+    e.preventDefault();
+  },{passive:false});
+
+  // API exposed to buttons
+  const api={
+    setView(v){
+      autoRot=false;
+      if(v==='front'){tTheta=0;tPhi=0.52;tRadius=4.2;}
+      else if(v==='side'){tTheta=Math.PI/2;tPhi=0.52;tRadius=4.2;}
+      else if(v==='top'){tTheta=0;tPhi=0.06;tRadius=5;}
+      else if(v==='back'){tTheta=Math.PI;tPhi=0.52;tRadius=4.2;}
+      else if(v==='iso'){tTheta=0.9;tPhi=0.52;tRadius=4.2;}
+      else if(v==='auto'){autoRot=true;}
+    },
+    toggleAuto(){ autoRot=!autoRot; return autoRot; },
+    toggleHeat(){
+      plateOn=!plateOn;
+      M.plate.emissiveIntensity=plateOn?1.8:0.5;
+      M.plate.emissive=new THREE.Color(plateOn?0xff4400:0x441100);
+      heatLight.intensity=plateOn?3:0;
+      return plateOn;
+    },
+    toggleWire(){
+      isWire=!isWire;
+      scene.traverse(obj=>{
+        if(obj.isMesh&&obj!==floor&&obj!==shadowMesh&&obj!==grid){
+          obj.material.wireframe=isWire;
+        }
+      });
+      return isWire;
+    },
+    setPipeMode(mode){
+      rpStraight.visible=false; rpT.visible=false; rp45.visible=false; rp90.visible=false;
+      if(mode==='T'){rpT.visible=true; rClampPivot.rotation.z=0;}
+      else if(mode==='45'){rp45.visible=true; rClampPivot.rotation.z=-Math.PI/4;}
+      else if(mode==='90'){rp90.visible=true; rClampPivot.rotation.z=-Math.PI/2;}
+      else{rpStraight.visible=true; rClampPivot.rotation.z=0;}
+    }
+  };
+  api.setPipeMode('T');
+
+  const clock=new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate);
+    const t=clock.getElapsedTime();
+    if(autoRot) tTheta+=0.0035;
+    theta+=(tTheta-theta)*0.075;
+    phi+=(tPhi-phi)*0.075;
+    radius+=(tRadius-radius)*0.075;
+    panOff.lerp(tPan,0.075);
+    camera.position.x=panOff.x+radius*Math.sin(theta)*Math.cos(phi+0.1);
+    camera.position.y=panOff.y+radius*Math.sin(phi+0.1)+0.5;
+    camera.position.z=panOff.z+radius*Math.cos(theta)*Math.cos(phi+0.1);
+    camera.lookAt(panOff.x,panOff.y+0.35,panOff.z);
+    if(plateOn){
+      heatLight.intensity=2.5+Math.sin(t*9)*0.7;
+      M.plate.emissiveIntensity=1.4+Math.sin(t*6)*0.4;
+    }
+    M.gLED.emissiveIntensity=0.8+Math.sin(t*2.2)*0.4;
+    M.aLED.emissiveIntensity=0.7+Math.sin(t*1.5+1)*0.3;
+    renderer.render(scene,camera);
+  }
+  animate();
+  return api;
+}
+
+// ═══════════════════════════════
+//  BUILD BOTH CANVASES
+// ═══════════════════════════════
+const heroApi = buildMachine(document.getElementById('hero-canvas'));
+const mainApi = buildMachine(document.getElementById('main3d'));
+
+// ── MAIN VIEWER CONTROLS ──
+let autoOn=true;
+function camView(v){ mainApi.setView(v); autoOn=false; document.getElementById('autoBtn').classList.remove('on'); }
+function toggleAutoRot(){ autoOn=mainApi.toggleAuto(); document.getElementById('autoBtn').classList.toggle('on',autoOn); }
+let heatOn=false;
+function toggleHeat(){
+  heatOn=mainApi.toggleHeat();
+  const b=document.getElementById('heatBtn');
+  b.classList.toggle('on',heatOn);
+  b.textContent=heatOn?'🔥 ISİ: ON':'🔥 QIZDIRICI';
+  const tg=document.getElementById('tgfill'), tv=document.getElementById('tgval');
+  if(heatOn){ tg.style.width='94%'; tv.textContent='235°C'; }
+  else { tg.style.width='8%'; tv.textContent='20°C'; }
+}
+let wireOn=false;
+function toggleWire(){ wireOn=mainApi.toggleWire(); document.getElementById('wireBtn').classList.toggle('on',wireOn); }
+
+function setPipeMode(m){
+  mainApi.setPipeMode(m);
+  document.querySelectorAll('#pipe-tabs .mode-tab').forEach((b,i)=>{
+    b.classList.toggle('active',['T','45','90','straight'][i]===m);
+  });
+  const labels={'T':'T-FİTİNQ REJİMİ — BİRLƏŞDİRMƏ','45':'45° DİRSƏK REJİMİ','90':'90° DİRSƏK REJİMİ','straight':'DÜZ BORU REJİMİ'};
+  document.getElementById('vt').textContent=labels[m];
+}
+
+// ── PROCESS TABS ──
+function showProc(t, btn){
+  ['T','45','90'].forEach(k=>{ document.getElementById('proc-'+k).style.display=k===t?'block':'none'; });
+  document.querySelectorAll('#proc-tabs .mode-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── PRODUCTIVITY CALCULATOR ──
+const cycleData = {
+  T:   { 50:5.0, 75:5.5, 110:7.0, 160:9.5, 200:13.5 },
+  '45':{ 50:3.5, 75:4.0, 110:5.0, 160:7.0, 200:10.0 },
+  '90':{ 50:4.0, 75:4.5, 110:5.5, 160:7.8, 200:11.5 },
+  str: { 50:3.0, 75:3.5, 110:4.5, 160:6.5, 200:9.5  }
+};
+const tlSteps = {
+  T:   [{l:'Hazırlıq + deşik',pct:12,c:'#3399ff'},{l:'Planşalama',pct:6,c:'#888'},{l:'Isıtma',pct:28,c:'#ff6200'},{l:'Plaka çıxar',pct:4,c:'#ffaa00'},{l:'Sıxma',pct:5,c:'#ff6200'},{l:'Soyuma',pct:38,c:'#0088cc'},{l:'Yoxlama',pct:7,c:'#00e676'}],
+  '45':[{l:'Hazırlıq',pct:10,c:'#3399ff'},{l:'Planşalama',pct:6,c:'#888'},{l:'Isıtma',pct:30,c:'#ff6200'},{l:'Plaka çıxar',pct:4,c:'#ffaa00'},{l:'Sıxma',pct:5,c:'#ff6200'},{l:'Soyuma',pct:38,c:'#0088cc'},{l:'Yoxlama',pct:7,c:'#00e676'}],
+  '90':[{l:'Hazırlıq',pct:10,c:'#3399ff'},{l:'Planşalama',pct:6,c:'#888'},{l:'L-plaka qoy',pct:8,c:'#9b59ff'},{l:'Isıtma',pct:28,c:'#ff6200'},{l:'Plaka çıxar',pct:4,c:'#ffaa00'},{l:'Sıxma',pct:6,c:'#ff6200'},{l:'Soyuma',pct:32,c:'#0088cc'},{l:'Yoxlama',pct:6,c:'#00e676'}],
+  str: [{l:'Hazırlıq',pct:8,c:'#3399ff'},{l:'Planşalama',pct:5,c:'#888'},{l:'Isıtma',pct:30,c:'#ff6200'},{l:'Plaka çıxar',pct:4,c:'#ffaa00'},{l:'Sıxma',pct:5,c:'#ff6200'},{l:'Soyuma',pct:42,c:'#0088cc'},{l:'Yoxlama',pct:6,c:'#00e676'}]
+};
+
+function calcProd(){
+  const type=document.getElementById('calcType').value;
+  const diam=parseInt(document.getElementById('calcDiam').value);
+  const ops=parseInt(document.getElementById('calcOps').value);
+  const hrs=parseFloat(document.getElementById('calcHours').value)||8;
+  const cycMin=cycleData[type][diam];
+  const effMin=cycMin/(ops>=2?1.25:1);
+  const perHour=(60/effMin).toFixed(1);
+  const perDay=(perHour*hrs).toFixed(0);
+  const perWeek=(perDay*5).toFixed(0);
+  document.getElementById('rph').textContent=perHour;
+  document.getElementById('rpd').textContent=perDay;
+  document.getElementById('cyclet').textContent=effMin.toFixed(1);
+  document.getElementById('rpw').textContent=perWeek;
+  // Timeline
+  const steps=tlSteps[type];
+  const container=document.getElementById('timeline-bars');
+  container.innerHTML='';
+  steps.forEach(s=>{
+    const durMin=(effMin*s.pct/100).toFixed(1);
+    container.innerHTML+=`
+      <div class="timeline-bar">
+        <div class="tl-header"><span>${s.l}</span><span>${durMin} dəq (${s.pct}%)</span></div>
+        <div class="tl-track"><div class="tl-fill" style="width:${s.pct}%;background:${s.c}"></div></div>
+      </div>`;
+  });
+}
+calcProd();
+
+// ── SCROLL SPY ──
+function scrollTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+window.addEventListener('scroll',()=>{
+  const links=document.querySelectorAll('.nav-links a');
+  const ids=['s-viewer','s-mode','s-process','s-equip','s-prod','s-cost'];
+  let cur=-1;
+  ids.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<120)cur=i;
+  });
+  links.forEach((l,i)=>l.classList.toggle('active',i===cur));
+});
+</script>
+</body>
+</html>
